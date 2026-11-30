@@ -1,15 +1,27 @@
 import './style.css';
-import { profile, about, stats, skills, awards, certs, projects } from './data.js';
+import { profile, about, stats, experience, skills, awards, certs, projects } from './data.js';
 import { webButton } from './spider.js';
 import { runTunnel } from './tunnel.js';
 import { createBook, coverHTML } from './book.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const HOME_TITLE = 'Pranav Gupta · AI & Software Engineer';
+const slugIndex = (slug) => projects.findIndex((p) => p.slug === slug);
 
 // ---------- static sections ----------
 $('#about-text').innerHTML = about.map((p) => `<p>${esc(p)}</p>`).join('');
 $('#stats').innerHTML = stats.map((s) => `<div class="stat"><b>${esc(s.n)}</b><span>${esc(s.l)}</span></div>`).join('');
+$('#experience').innerHTML = experience.map((x) => `
+  <article class="exp">
+    <p class="exp-when">${esc(x.when)}</p>
+    <div>
+      <h3>${esc(x.what)}</h3>
+      <p class="exp-org">${esc(x.org)}</p>
+      <ul>${x.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+      ${x.slug ? `<a class="exp-link" href="/p/${x.slug}" data-open="${x.slug}">Open it in the sketchbook →</a>` : ''}
+    </div>
+  </article>`).join('');
 $('#skills').innerHTML = Object.entries(skills).map(([k, list]) =>
   `<div class="skill-group"><h3>${esc(k)}</h3><ul>${list.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>`).join('');
 $('#awards').innerHTML = awards.map((a) =>
@@ -17,8 +29,22 @@ $('#awards').innerHTML = awards.map((a) =>
 $('#certs').innerHTML = certs.map((c) => `<li>${esc(c)}</li>`).join('');
 $('#year').textContent = new Date().getFullYear();
 
-// ---------- hero (three.js loaded lazily so text paints first) ----------
+// ---------- hero (loaded lazily so text paints first) ----------
 import('./hero.js').then(({ initHero }) => initHero($('#hero-canvas'), $('#hero-icons')));
+
+// ---------- sketchbook fonts: only fetched when the projects section gets close ----------
+const FONTS = 'https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap';
+let fontsP = null;
+const sketchFonts = () => {
+  fontsP ||= new Promise((done) => {
+    const l = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: FONTS });
+    l.onload = () => Promise.all([document.fonts.load('700 40px Caveat'), document.fonts.load('20px "Patrick Hand"')]).finally(done);
+    l.onerror = done;
+    document.head.appendChild(l);
+  });
+  return Promise.race([fontsP, new Promise((r) => setTimeout(r, 1200))]);
+};
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { sketchFonts(); o.disconnect(); } }, { rootMargin: '600px' }).observe($('#projects'));
 
 // ---------- coverflow ----------
 const flow = $('#flow');
@@ -38,8 +64,7 @@ const cards = projects.map((p, i) => {
 let active = 0;
 const setActive = (i) => {
   active = (i + projects.length) % projects.length;
-  const narrow = innerWidth < 700;
-  const gap = narrow ? 120 : 210;
+  const gap = innerWidth < 700 ? 120 : 210;
   cards.forEach((c, j) => {
     const o = j - active, a = Math.abs(o);
     c.style.transform = `translateX(${o * gap}px) translateZ(${-a * 140}px) rotateY(${Math.max(-1, Math.min(1, o)) * -38}deg)`;
@@ -74,9 +99,10 @@ setActive(0);
 $('#open-project').addEventListener('click', () => openProject(active));
 webButton($('#open-project'));
 
-// ---------- project view ----------
+// ---------- project view (URL: /p/<slug>) ----------
 const view = $('#project-view');
-const book = createBook(view);
+const behind = [$('.skip'), $('.nav'), $('#main'), $('.footer')];
+const book = createBook(view, { onPick: (s) => flipTo(s) });
 let scene = null;
 let lastFocus = null;
 
@@ -88,12 +114,30 @@ async function ensureScene() {
   return scene;
 }
 
-function showView(i) {
-  book.show(i);
+const setTitle = (s) => {
+  document.title = s > 0 ? `${projects[s - 1].title} · Pranav Gupta` : 'Projects · Pranav Gupta';
+};
+
+function showView(s) {
+  book.show(s);
   view.hidden = false;
   document.body.classList.add('viewing');
-  ensureScene().then((s) => s.start());
+  behind.forEach((el) => { el.inert = true; });   // keep keyboard focus inside the sketchbook
+  sketchFonts();
+  ensureScene().then((sc) => sc.start());
+  setTitle(s);
   $('#book-close').focus();
+}
+
+function hideView() {
+  view.hidden = true;
+  document.body.classList.remove('viewing');
+  behind.forEach((el) => { el.inert = false; });
+  scene?.stop();
+  dispatchEvent(new Event('viewchange'));
+  if (book.index > 0) setActive(book.index - 1);
+  document.title = HOME_TITLE;
+  (lastFocus || $('#open-project')).focus?.();
 }
 
 let opening = false;
@@ -104,33 +148,33 @@ async function openProject(i) {
   const p = projects[i];
   const images = projects.filter((q) => q.shot).map((q) => q.shot);
   if (p.shot) images.unshift(p.shot, p.shot);
-  await ensureScene();
+  await Promise.all([ensureScene(), sketchFonts()]);
   await runTunnel({ images, hue: p.hue }, () => {
-    history.pushState(null, '', `#/p/${p.slug}`);
-    showView(i);
+    history.pushState({ book: true }, '', `/p/${p.slug}`);
+    showView(i + 1);
   });
   opening = false;
 }
 
-function closeView(push = true) {
+// Close = go back to the entry we pushed, so the browser Back button never reopens the book.
+function closeView() {
   if (view.hidden) return;
-  view.hidden = true;
-  document.body.classList.remove('viewing');
-  scene?.stop();
-  dispatchEvent(new Event('viewchange'));
-  setActive(book.index);
-  if (push) history.pushState(null, '', location.pathname + '#projects');
-  (lastFocus || $('#open-project')).focus?.();
+  if (history.state?.book) { history.back(); return; }
+  hideView();
+  history.replaceState(null, '', '/');
 }
 
-const go = (d) => {
-  const to = book.index + d;
-  if (to < 0 || to >= projects.length) return;
-  book.flip(to).then(() => history.replaceState(null, '', `#/p/${projects[book.index].slug}`));
-};
-$('#book-close').addEventListener('click', () => closeView());
+function flipTo(s) {
+  return book.flip(s).then(() => {
+    if (s > 0) history.replaceState(history.state, '', `/p/${projects[s - 1].slug}`);
+    setTitle(book.index);
+  });
+}
+const go = (d) => { const to = book.index + d; if (to >= 0 && to < book.count) flipTo(to); };
+$('#book-close').addEventListener('click', closeView);
 $('#book-prev').addEventListener('click', () => go(-1));
 $('#book-next').addEventListener('click', () => go(1));
+$('#book-contents').addEventListener('click', () => flipTo(0));
 addEventListener('keydown', (e) => {
   if (view.hidden) return;
   if (e.key === 'Escape') closeView();
@@ -138,20 +182,41 @@ addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') go(-1);
 });
 
-// deep links: #/p/<slug>
+// experience entry links open the same sketchbook page
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-open]');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  openProject(slugIndex(a.dataset.open));
+});
+
 const route = () => {
-  const m = location.hash.match(/^#\/p\/([\w-]+)/);
-  const i = m ? projects.findIndex((p) => p.slug === m[1]) : -1;
-  if (i >= 0) { if (view.hidden) showView(i); else if (i !== book.index) book.flip(i); }
-  else closeView(false);
+  const m = location.pathname.match(/^\/p\/([\w-]+)\/?$/);
+  const i = m ? slugIndex(m[1]) : -1;
+  if (i >= 0) { if (view.hidden) showView(i + 1); else if (book.index !== i + 1) flipTo(i + 1); }
+  else if (!view.hidden) hideView();
 };
 addEventListener('popstate', route);
+const legacy = location.hash.match(/^#\/p\/([\w-]+)/); // old share links: /#/p/<slug>
+if (legacy) history.replaceState(null, '', `/p/${legacy[1]}`);
 route();
 
 // reveal-on-scroll for sections
 const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('in')), { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-// contact links
+// ---------- contact ----------
 $('#mail').href = `mailto:${profile.email}`;
 $('#mail').textContent = profile.email;
+$('#copy-mail').addEventListener('click', async (e) => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(profile.email); b.textContent = 'Copied ✓'; }
+  catch { prompt('Copy my email:', profile.email); }
+  setTimeout(() => { b.textContent = 'Copy email'; }, 2000);
+});
+
+// Vercel Web Analytics (page views only on the free plan). Production only: the script exists only on Vercel.
+if (import.meta.env.PROD) {
+  window.va = window.va || function va(...args) { (window.vaq = window.vaq || []).push(args); };
+  document.head.appendChild(Object.assign(document.createElement('script'), { src: '/_vercel/insights/script.js', defer: true }));
+}

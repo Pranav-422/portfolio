@@ -7,6 +7,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/pranav-gupta-957093330',
   resume: '/Pranav_Gupta_Resume.pdf',
   location: 'Gurugram, India',
+  site: 'https://pranavgupta-dev.vercel.app', // canonical URL used in meta tags, sitemap and OG images
 };
 
 export const about = [
@@ -20,6 +21,21 @@ export const stats = [
   { n: '1st', l: 'Rank, Schneider Electric HMI Marathon' },
   { n: '869', l: 'Automated tests in HMI Copilot' },
   { n: '11', l: 'Projects built' },
+];
+
+// Only what the resume backs: a 2-month proof of concept during the marathon, not a job or internship.
+export const experience = [
+  {
+    when: '2026 · 2 months',
+    what: 'Industry proof of concept, HMI Copilot',
+    org: 'Schneider Electric × SRMIST · HMI Smart Innovation Marathon 2026',
+    points: [
+      'Built HMI Copilot during a 2-month proof of concept with Schneider Electric.',
+      'Turns a PLC tag export and one sentence into an EcoStruxure Operator Terminal Expert 4.4 project.',
+      'Finished 1st rank in the marathon.',
+    ],
+    slug: 'hmi-copilot',
+  },
 ];
 
 export const skills = {
@@ -65,7 +81,7 @@ export const projects = [
     tagline: 'ML screening for space-grade electronics.',
     award: 'Participant · Smart India Hackathon 2026 (ISRO problem statement)',
     tags: ['Python', 'FastAPI', 'XGBoost', 'SHAP', 'scikit-learn'],
-    repo: gh('Burnin-Anomaly-Detection'),
+    repo: gh('Burnin-Anomaly-Detection'), shot: '/shots/astrolab.webp',
     summary: 'Spacecraft parts cannot be fixed in orbit. ASTROLAB replaces static datasheet limits with lot-relative outlier detection and forecasts 168-hour burn-in readings from early data.',
     points: [
       'Outlier detection with robust Z-score, directional IQR and Isolation Forest.',
@@ -123,7 +139,7 @@ export const projects = [
     slug: 'paise-perfect', title: 'Paise-Perfect', year: '2026', hue: 45,
     tagline: 'Usage billing that never double-bills and explains every rupee.',
     tags: ['Python', 'FastAPI', 'SQLite', 'Claude API'],
-    live: 'https://paise-perfect.vercel.app', repo: gh('Reverse-Flexprice'),
+    live: 'https://paise-perfect.vercel.app', repo: gh('Reverse-Flexprice'), shot: '/shots/paise.webp',
     summary: 'A usage-based billing engine for Indian AI API startups, clean-room rebuilt from docs alone: idempotent ingestion, meters, slab and volume tiers, mid-cycle proration, sealed invoices.',
     points: [
       'Every amount is an integer: paise for money, micro-paise for unit rates.',
@@ -138,7 +154,7 @@ export const projects = [
     tagline: 'DSA taught four ways from one knowledge file.',
     context: 'Course project · Applied Generative AI, SRM',
     tags: ['Next.js', 'TypeScript', 'Gemini', 'SQLite'],
-    live: 'https://algoverse-virid.vercel.app', repo: gh('AlgoVerse'),
+    live: 'https://algoverse-virid.vercel.app', repo: gh('AlgoVerse'), shot: '/shots/algoverse.webp',
     summary: 'Each DSA topic as a brief, a comic, a video and a step-by-step visualizer, all generated from one knowledge file per topic.',
     points: [
       'Predict mode: guess the next step before the visualizer shows it.',
@@ -166,7 +182,7 @@ export const projects = [
     tagline: 'A multi-agent travel planner for Tamil Nadu.',
     award: 'Special recognition · SRMIST faculty and industry evaluators',
     tags: ['Next.js', 'FastAPI', 'LangGraph', 'Groq', 'JWT'],
-    repo: gh('Horizone-Hopper'),
+    repo: gh('Horizon-Hopper'),
     summary: 'Six specialised agents (intent, location, commute, stay, attraction, itinerary) build a full travel plan in one request across 18+ Tamil Nadu cities.',
     points: [
       'Real train schedules, Chennai metro routes and hotel data from CSV datasets.',

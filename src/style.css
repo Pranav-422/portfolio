@@ -206,3 +206,26 @@ a.note:hover { transform: rotate(0) translateY(-3px); }
   .book-controls { bottom: 14px; gap: 8px; }
   .book-controls button { font-size: 18px; padding: 5px 14px; }
 }
+
+/* experience */
+.experience { display: flex; flex-direction: column; gap: 8px; }
+.exp { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid var(--line); }
+.exp-when { color: var(--muted); font-size: 14px; letter-spacing: .04em; }
+.exp h3 { font: 400 clamp(24px, 3vw, 30px)/1.2 var(--serif); }
+.exp-org { color: var(--accent); font-size: 15px; margin: 4px 0 12px; }
+.exp ul { list-style: none; display: flex; flex-direction: column; gap: 6px; color: #c4c4cf; }
+.exp li::before { content: '— '; color: var(--muted); }
+.exp-link { display: inline-block; margin-top: 14px; font-size: 15px; color: var(--text); text-underline-offset: 4px; }
+@media (max-width: 860px) { .exp { grid-template-columns: 1fr; gap: 8px; } }
+
+/* sketchbook contents page */
+.toc { list-style: none; margin: 2px 0 14px; }
+.toc button { width: 100%; display: flex; align-items: baseline; gap: 8px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink); font: 21px/32px var(--note); text-align: left; }
+.toc button:hover span, .toc button:focus-visible span { text-decoration: underline; text-decoration-color: #b23a5b; }
+.toc i { flex: 1; border-bottom: 2px dotted rgba(38, 36, 74, .35); transform: translateY(-6px); }
+.toc b { font: 700 24px var(--hand); color: var(--pencil); }
+.toc-live { font: 700 12px var(--sans); font-style: normal; letter-spacing: .08em; color: var(--stamp); border: 1.5px solid var(--stamp); border-radius: 4px; padding: 0 4px; vertical-align: 3px; text-transform: uppercase; }
+.toc-star { font-style: normal; color: #b8860b; }
+.legend { list-style: none; font: 18px/32px var(--note); color: var(--pencil); }
+.mini-stamp { font: 700 12px var(--sans); letter-spacing: .1em; color: var(--stamp); border: 2px solid var(--stamp); border-radius: 4px; padding: 0 5px; margin-right: 6px; display: inline-block; transform: rotate(-6deg); }
+@media (max-width: 820px) { .book-controls .wide { display: none; } .book-controls { gap: 6px; } }

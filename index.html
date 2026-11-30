@@ -7,25 +7,38 @@
   <meta name="description" content="Pranav Gupta: CS (AI & ML) student at SRMIST, 1st rank at Schneider Electric's HMI Smart Innovation Marathon 2026. Projects in AI, FastAPI, Next.js and ML." />
   <meta name="theme-color" content="#07070a" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="__SITE__/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Pranav Gupta · AI & Software Engineer" />
   <meta property="og:description" content="AI tools for real industrial problems. 1st rank, Schneider Electric HMI Marathon 2026." />
-  <meta property="og:image" content="https://pranav-gupta-rose.vercel.app/og.png" />
-  <meta property="og:url" content="https://pranav-gupta-rose.vercel.app/" />
-  <link rel="canonical" href="https://pranav-gupta-rose.vercel.app/" />
+  <meta property="og:image" content="__SITE__/og.png" />
+  <meta property="og:url" content="__SITE__/" />
   <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Pranav Gupta",
+      "url": "__SITE__/",
+      "description": "Computer Science (AI & ML) undergraduate building AI tools for industrial problems.",
+      "affiliation": { "@type": "CollegeOrUniversity", "name": "SRM Institute of Science and Technology" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Gurugram", "addressCountry": "IN" },
+      "award": "1st Rank, HMI Smart Innovation Marathon 2026 (Schneider Electric)",
+      "sameAs": ["https://github.com/Pranav-422", "https://www.linkedin.com/in/pranav-gupta-957093330"]
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav">
-    <a href="#top" class="logo" aria-label="Home">PG</a>
+    <a href="/#top" class="logo" aria-label="Home">PG</a>
     <nav>
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
+      <a href="/#about">About</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#contact">Contact</a>
       <a href="/Pranav_Gupta_Resume.pdf" class="nav-cta" target="_blank" rel="noopener">Resume</a>
     </nav>
   </header>
@@ -54,13 +67,18 @@
       </div>
     </section>
 
+    <section id="experience-sec" class="section reveal">
+      <h2 class="section-title"><span>02</span>Experience</h2>
+      <div id="experience" class="experience"></div>
+    </section>
+
     <section id="skills-sec" class="section reveal">
-      <h2 class="section-title"><span>02</span>Toolkit</h2>
+      <h2 class="section-title"><span>03</span>Toolkit</h2>
       <div id="skills" class="skills"></div>
     </section>
 
     <section id="projects" class="section projects reveal">
-      <h2 class="section-title"><span>03</span>Projects</h2>
+      <h2 class="section-title"><span>04</span>Projects</h2>
       <div id="flow-wrap" class="flow-wrap" tabindex="-1">
         <button id="flow-prev" class="flow-arrow" type="button" aria-label="Previous project">←</button>
         <div id="flow" class="flow" role="group" aria-label="Projects carousel"></div>
@@ -78,7 +96,7 @@
     </section>
 
     <section id="awards-sec" class="section reveal">
-      <h2 class="section-title"><span>04</span>Recognition</h2>
+      <h2 class="section-title"><span>05</span>Recognition</h2>
       <div class="awards-grid">
         <ul id="awards" class="awards"></ul>
         <div>
@@ -89,10 +107,11 @@
     </section>
 
     <section id="contact" class="section contact reveal">
-      <h2 class="section-title"><span>05</span>Contact</h2>
+      <h2 class="section-title"><span>06</span>Contact</h2>
       <p class="contact-big">Open to SWE / AI-ML internships for Summer 2027.<br />Let's talk.</p>
       <div class="contact-links">
         <a id="mail" class="btn btn-solid" href="#"></a>
+        <button id="copy-mail" class="btn btn-ghost" type="button">Copy email</button>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/pranav-gupta-957093330" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn btn-ghost" href="https://github.com/Pranav-422" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
@@ -112,9 +131,10 @@
     </div>
     <canvas id="scene-fg" class="scene scene-fg" aria-hidden="true"></canvas>
     <div class="book-controls">
-      <button id="book-prev" type="button" aria-label="Previous project">← prev</button>
+      <button id="book-prev" type="button" aria-label="Previous page">←<span class="wide"> prev</span></button>
+      <button id="book-contents" type="button" aria-label="Contents">☰<span class="wide"> contents</span></button>
       <button id="book-close" type="button" aria-label="Close sketchbook">close ✕</button>
-      <button id="book-next" type="button" aria-label="Next project">next →</button>
+      <button id="book-next" type="button" aria-label="Next page"><span class="wide">next </span>→</button>
     </div>
   </div>
 
