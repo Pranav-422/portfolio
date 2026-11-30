@@ -81,7 +81,7 @@ export const projects = [
     tagline: 'ML screening for space-grade electronics.',
     award: 'Participant · Smart India Hackathon 2026 (ISRO problem statement)',
     tags: ['Python', 'FastAPI', 'XGBoost', 'SHAP', 'scikit-learn'],
-    repo: gh('Burnin-Anomaly-Detection'), shot: '/shots/astrolab.webp',
+    live: 'https://burnin-anomaly-detection-lemon.vercel.app', repo: gh('Burnin-Anomaly-Detection'), shot: '/shots/astrolab.webp',
     summary: 'Spacecraft parts cannot be fixed in orbit. ASTROLAB replaces static datasheet limits with lot-relative outlier detection and forecasts 168-hour burn-in readings from early data.',
     points: [
       'Outlier detection with robust Z-score, directional IQR and Isolation Forest.',

@@ -51,7 +51,8 @@ const FRAG = `
   varying float vAlpha;
   void main(){
     float a = smoothstep(0.5, 0.0, length(gl_PointCoord - 0.5));
-    gl_FragColor = vec4(0.93 * a * vAlpha, 0.93 * a * vAlpha, a * vAlpha, 1.0);
+    float k = a * vAlpha;                                            // premultiplied, so the canvas stays see-through
+    gl_FragColor = vec4(0.93 * k, 0.93 * k, k, k);
   }`;
 
 // ---- tiny column-major mat4 helpers ----
@@ -90,7 +91,8 @@ function compile(gl, type, src) {
 export function initHero(canvas, iconLayer) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hero = canvas.closest('.hero');
-  const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'high-performance' });
+  // transparent canvas: the cherry tree layer behind the page shows through
+  const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' });
   if (!gl) { hero.classList.add('no-webgl'); return; }
   let prog;
   try {
@@ -131,7 +133,7 @@ export function initHero(canvas, iconLayer) {
   gl.uniform1f(U.uBottom, SHAPE.bottom); gl.uniform1f(U.uYMin, SHAPE.yMin); gl.uniform1f(U.uYMax, SHAPE.yMax);
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE);                 // additive glow; frag outputs premultiplied color
-  gl.clearColor(7 / 255, 7 / 255, 10 / 255, 1); // matches --bg
+  gl.clearColor(0, 0, 0, 0);
 
   let w = 0, hgt = 0, OX = 0, P, V;
   const resize = () => {

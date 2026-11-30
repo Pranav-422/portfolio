@@ -31,6 +31,7 @@ $('#year').textContent = new Date().getFullYear();
 
 // ---------- hero (loaded lazily so text paints first) ----------
 import('./hero.js').then(({ initHero }) => initHero($('#hero-canvas'), $('#hero-icons')));
+import('./sakura.js').then(({ initSakura }) => initSakura());
 
 // ---------- sketchbook fonts: only fetched when the projects section gets close ----------
 const FONTS = 'https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap';
